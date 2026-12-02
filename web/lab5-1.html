@@ -1,0 +1,57 @@
+<html>
+    <header>
+        <title>Размер стипендии</title>
+        <script>
+            function calc(obj) {
+                grades = [
+                    Number(obj.ex1.value),
+                    Number(obj.ex2.value),
+                    Number(obj.ex3.value),
+                    Number(obj.ex4.value)
+                ];
+
+                let c5 = 0
+                let c4 = 0
+                let co = 0
+
+                for (const grade of grades) {
+                    if (grade == 5) { c5++; }
+                    else if (grade == 4) { c4++; }
+                    else { co++; }
+                }
+
+                if (c5 == 4) { obj.res.value = 1000 }
+                else if (c4 + c5 == 4 && c5 > 0) { obj.res.value = 750 }
+                else if (c4 == 4) { obj.res.value = 500 }
+                else { obj.res.value = 0 }
+            }
+        </script>
+    </header>
+    <body>
+        <h4>Вычисление размера стипендии</h4>
+        <form name="form1">
+            <table>
+                <tr>
+                    <td align="right">Экзамен 1</td>
+                    <td><input type="number" name="ex1"></td>
+                </tr>
+                 <tr>
+                    <td align="right">Экзамен 2</td>
+                    <td><input type="number" name="ex2"></td>
+                </tr>
+                 <tr>
+                    <td align="right">Экзамен 3</td>
+                    <td><input type="number" name="ex3"></td>
+                </tr>
+                 <tr>
+                    <td align="right">Экзамен 4</td>
+                    <td><input type="number" name="ex4"></td>
+                </tr>
+                <tr>
+                    <td><button type="button" onclick="calc(form1)">Рассчитать</button></td>
+                    <td><input type="text" name="res"></td>
+                </tr> 
+            </table>
+        </form>
+    </body>
+</html>

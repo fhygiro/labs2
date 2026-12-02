@@ -1,4 +1,4 @@
-import pygame, sys
+import pygame
 from random import randrange
 from pygame.math import Vector2
 
@@ -119,7 +119,6 @@ while True:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
-            sys.exit()
 
         if event.type == SNAKE_UPDATE:
             game.update()

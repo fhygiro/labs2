@@ -1,0 +1,35 @@
+<html>
+<head>
+    <title>Вычисление максимального значения</title>
+    <script language="JavaScript">
+        function findMax(obj) {
+            let nums = [
+                Number(obj.num1.value),
+                Number(obj.num2.value),
+                Number(obj.num3.value)
+            ];
+            
+            let maxNum = -99999;
+
+            for (const num of nums) {
+                if (num > maxNum) {
+                    maxNum = num
+                }
+            }
+
+            obj.res.value = maxNum
+        }
+    </script>
+</head>
+<body bgcolor="#FFFFCC">
+    <h4>Максимальное значение</h4>
+    <form name="form1">
+        Число 1: <input type="text" name="num1"><hr>
+        Число 2: <input type="text" name="num2"><hr>
+        Число 3: <input type="text" name="num3"><hr>
+        <input type="button" value="Определить" onclick="findMax(form1)">
+        <input type="text" size=8 name="res"><hr>
+        <input type="reset">
+    </form>
+</body>
+</html>

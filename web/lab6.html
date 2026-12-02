@@ -1,0 +1,279 @@
+<html>
+    <head>
+        <title>Практическая N6</title>
+    </head>
+    <script>
+        function getRandomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function generateNums(start, end, count, sequence) {
+            let nums = [];
+
+            for (let i = 0; i < count; i++) {
+                nums[i] = getRandomInt(start, end);
+            }
+
+            document.getElementById(sequence).textContent = nums;
+            return nums;
+        }
+
+        function newRec(nums, number) {
+            let container = document.getElementById('main');
+            let tr = document.createElement('tr');
+            let td = document.createElement('td');
+            td.textContent = number + '. ' + nums ;
+            tr.append(td);
+            container.append(tr);
+        }
+
+        function clearAllRec() {
+            let container = document.getElementById('main');
+            container.innerHTML = '';
+        }
+
+        function task1(nums) {
+            let res = 0;
+            for (let i of nums) {
+                res = res + i;
+            }
+            newRec(res, 1);
+        }
+
+        function task2(nums) {
+            newRec([...nums].sort((a, b) => a - b)[0], 2);
+        }
+
+        function task3(nums) {
+            newRec([...nums].sort((a, b) => a - b)[1], 3);
+        }
+
+        function task4(nums) {
+            let a = Number(document.getElementById('t4').value);
+            let c = 0;
+
+            for (let i of nums) {
+                if (i === a) { c++; }
+            }
+            newRec(c, 4);
+        }
+
+        function task5(nums) {
+            if (nums.includes(0)) {
+                newRec(0, 5);
+                return;
+            }
+
+            if (nums.some(r => r < 0)) {
+                newRec("Ошибка: сопротивление не может быть отрицательным", 5);
+                return;
+            }
+
+            let sum = 0;
+
+            for (let r of nums) {
+                sum += 1 / r;
+            }
+
+            newRec(1 / sum, 5);
+        }
+
+        function task6(nums) {
+            let res = 1;
+            for (let i of nums) {
+                res = res * i;
+            }
+            newRec(res, 6);
+        }
+
+        function task7(nums) {
+            let res = 0;
+            for (let i of nums) {
+                res = res + Math.abs(i);
+            }
+            newRec(res, 7);
+        }
+
+        function task8(nums, nums2) {
+            let c = 0;
+            for (let i = 0; i < nums.length; i++) {
+                if (nums[i] == nums2[i]) { c++; }
+            }
+            newRec(c, 8);
+        }
+
+        function task9(nums) {
+            let res = 0;
+            for (let i of nums) {
+                res = res + i**2;
+            }
+            newRec(res, 9);
+        }
+
+        function task10(nums) {
+            let sum = 0;
+            for (let i of nums) {
+                sum = sum + i;
+            }
+            newRec(sum / nums.length, 10);
+        }
+
+        function task11(nums) {
+            let p = 1;
+            for (let i of nums) {
+                
+            }
+        }
+
+        function task12(nums) {
+            
+        }
+
+        function task13(nums) {
+            
+        }
+
+        function task14(nums) {
+            
+        }
+
+        function task15(nums) {
+            
+        }
+
+        function task16(nums) {
+            
+        }
+
+        function task17(nums) {
+            
+        }
+
+        function task18(nums) {
+            
+        }
+
+        function task19(nums) {
+            
+        }
+
+        function task20(nums) {
+            
+        }
+
+        function task21(nums) {
+            
+        }
+
+        function task22(nums) {
+            
+        }
+
+        function task23(nums) {
+            
+        }
+
+        function task24(nums) {
+            
+        }
+
+        function task25(nums) {
+            
+        }
+
+        function task26(nums) {
+            
+        }
+
+        function task27(nums) {
+            
+        }
+
+        function task28(nums) {
+            
+        }
+
+        function task29(nums) {
+            
+        }
+
+        function task30(nums) {
+            
+        }
+
+        function run() {
+            clearAllRec();
+
+            let start = Number(document.getElementById('start').value);
+            let end = Number(document.getElementById('end').value);
+            let count = Number(document.getElementById('count').value);
+
+            let nums = generateNums(start, end, count, 'sequence1');
+            let nums2 = generateNums(start, end, count, 'sequence2');
+
+            task1(nums);
+            task2(nums);
+            task3(nums);
+            task4(nums);
+            task5(nums);
+            task6(nums);
+            task7(nums);
+            task8(nums, nums2);
+            task9(nums);
+            task10(nums);
+            task11(nums);
+            task12(nums);
+            task13(nums);
+            task14(nums);
+            task15(nums);
+            task16(nums);
+            task17(nums);
+            task18(nums);
+            task19(nums);
+            task20(nums);
+            task21(nums);
+            task22(nums);
+            task23(nums);
+            task24(nums);
+            task25(nums);
+            task26(nums);
+            task27(nums);
+            task28(nums);
+            task29(nums);
+            task30(nums);
+        }
+    </script>
+    <body>
+        <h4>Работа со случайной последовательностью</h4>
+        <form name="form1">
+            <table>
+                <tr>
+                    <td align="right">Начало диапозона: </td>
+                    <td><input type="number" id="start"></td>
+                </tr>
+                <tr>
+                    <td align="right">Конец диапозона: </td>
+                    <td><input type="number" id="end"></td>
+                </tr>
+                <tr>
+                    <td align="right">Количество элементов: </td>
+                    <td><input type="number" id="count"></td>
+                    <td><button type="button" onclick="run()">Рассчитать</button></td>
+                </tr>
+                <tr>
+                    <td align="right">Последовательность 1: </td>
+                    <td><p id="sequence1"></p></td>
+                </tr>
+                <tr>
+                    <td align="right">Последовательность 2: </td>
+                    <td><p id="sequence2"></p></td>
+                </tr>
+                <tr>
+                    <td align="right">Число для N4: </td>
+                    <td><input type="number" id="t4"></td>
+                </tr>
+            </table>
+            <table id="main"></table>
+        </form>
+    </body>
+</html>

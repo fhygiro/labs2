@@ -81,18 +81,12 @@ class Automaton:
         self.number_of_step = 0
         self.count_alive()
 
-    def terminal_input(self):
-        print(f'Итерация {self.number_of_step} - кол-во живых {self.alive}')
-        for y in range(self.height):
-            print(*self.field[y])
-        print()
-
 class Visualizer:
     def __init__(self, automaton, speed, castomiaze):
         self.castomiaze = castomiaze
         self.speed = speed
         self.automaton = automaton
-        self.WINDOW_HEIGHT = 1000
+        self.WINDOW_HEIGHT = 700
         self.WINDOW_WIDTH = 1000
         self.MARGIN = 50
         self.PANEL_WIDTH = 400
